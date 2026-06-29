@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merlin Jone Joseph — Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #10151C;
+  --bg-raised: #161D27;
+  --text: #EDEDE8;
+  --text-dim: #8B95A3;
+  --amber: #E8A33D;
+  --blue: #5C7A99;
+  --green: #6B9B7C;
+  --line: #232B36;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+/* ===== NAV ===== */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(16,21,28,0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
+.logo span { color: var(--amber); }
+.navlinks { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
+.navlinks a:hover { color: var(--amber); }
+@media (max-width: 640px) { .navlinks { display: none; } }
+
+/* ===== HERO ===== */
+.hero { padding: 90px 0 70px; position: relative; }
+.eyebrow {
+  font-family: var(--mono); font-size: 13px; color: var(--amber);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(107,155,124,0.2); }
+h1 {
+  font-family: var(--mono); font-size: clamp(34px, 6vw, 56px);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.01em;
+  margin-bottom: 22px; max-width: 760px;
+}
+h1 .accent { color: var(--amber); }
+.lede { font-size: 18px; color: var(--text-dim); max-width: 620px; margin-bottom: 36px; }
+.lede strong { color: var(--text); font-weight: 600; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+.btn {
+  font-family: var(--mono); font-size: 13px; padding: 11px 20px;
+  border-radius: 6px; border: 1px solid var(--line); transition: all .15s;
+}
+.btn-primary { background: var(--amber); color: #10151C; border-color: var(--amber); font-weight: 600; }
+.btn-primary:hover { background: #f0b65c; }
+.btn-secondary { color: var(--text); }
+.btn-secondary:hover { border-color: var(--text-dim); }
+
+/* flow line signature element */
+.flow-rail {
+  position: relative; height: 64px; display: flex; align-items: center;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.flow-rail svg { width: 100%; height: 100%; display: block; }
+.flow-dash {
+  stroke: var(--blue); stroke-width: 1.5; fill: none;
+  stroke-dasharray: 6 8;
+  animation: dash 14s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -400; } }
+.flow-node circle { fill: var(--bg-raised); stroke: var(--text-dim); stroke-width: 1.2; }
+.flow-pulse {
+  fill: var(--amber);
+  animation: pulse-move 4.5s linear infinite;
+  offset-rotate: 0deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash, .flow-pulse { animation: none; }
+}
+
+/* ===== SECTION SCAFFOLD ===== */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+.sec-tag { font-family: var(--mono); font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.sec-title { font-family: var(--mono); font-size: 24px; font-weight: 700; }
+
+/* ===== SKILLS ===== */
+.skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+@media (max-width: 640px) { .skill-grid { grid-template-columns: 1fr; } }
+.skill-group h4 {
+  font-family: var(--mono); font-size: 12px; color: var(--blue);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+}
+.skill-group p { font-size: 14.5px; color: var(--text-dim); }
+.skill-group p strong { color: var(--text); font-weight: 500; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pill {
+  font-family: var(--mono); font-size: 12px; padding: 5px 11px;
+  border: 1px solid var(--line); border-radius: 20px; color: var(--text-dim);
+}
+.pill.active { color: var(--green); border-color: rgba(107,155,124,0.4); }
+.pill.growth { color: var(--amber); border-color: rgba(232,163,61,0.4); }
+
+/* ===== PIPELINE PROJECT CARDS ===== */
+.pipeline-card {
+  background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: 10px; padding: 28px; margin-bottom: 22px;
+}
+.pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.pc-title { font-family: var(--mono); font-size: 17px; font-weight: 600; }
+.pc-stack { font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); margin-top: 6px; }
+
+/* diagram */
+.diagram {
+  display: flex; align-items: center; gap: 0; margin: 20px 0 22px;
+  overflow-x: auto; padding-bottom: 6px;
+}
+.dnode {
+  font-family: var(--mono); font-size: 11.5px; text-align: center;
+  padding: 10px 14px; border-radius: 7px; border: 1px solid var(--line);
+  background: rgba(255,255,255,0.02); white-space: nowrap; flex-shrink: 0;
+}
+.dnode.source { color: var(--blue); border-color: rgba(92,122,153,0.4); }
+.dnode.stage { color: var(--amber); border-color: rgba(232,163,61,0.4); }
+.dnode.dest { color: var(--green); border-color: rgba(107,155,124,0.4); }
+.darrow { color: var(--text-dim); padding: 0 8px; flex-shrink: 0; font-size: 14px; }
+
+.pc-points { font-size: 14px; color: var(--text-dim); }
+.pc-points li { margin-bottom: 7px; margin-left: 18px; }
+.pc-points li::marker { color: var(--blue); }
+
+/* ===== EXPERIENCE ===== */
+.exp-role { font-family: var(--mono); font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
+.exp-title { font-size: 20px; font-weight: 600; margin-bottom: 24px; }
+
+/* ===== FOOTER ===== */
+footer { padding: 50px 0 70px; text-align: center; }
+footer .sec-title { font-size: 22px; margin-bottom: 14px; }
+footer p { color: var(--text-dim); max-width: 480px; margin: 0 auto 28px; }
+.foot-links { display: flex; justify-content: center; gap: 22px; font-family: var(--mono); font-size: 13px; }
+.foot-links a:hover { color: var(--amber); }
+.copyright { margin-top: 50px; font-family: var(--mono); font-size: 11.5px; color: #4A5260; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">merlin<span>.</span>de</div>
+    <div class="navlinks">
+      <a href="#work">work</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">open to data engineering roles</div>
+    <h1>I move data between systems<br>that were never built to <span class="accent">talk to each other.</span></h1>
+    <p class="lede">Data Engineer with 2+ years building <strong>ETL pipelines, migration frameworks, and staging layers</strong> across ERP, CRM, and hospitality systems. I take messy, multi source data and get it where it needs to go, clean, validated, and on time.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View pipelines →</a>
+      <a href="#contact" class="btn btn-secondary">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="flow-rail">
+    <svg viewBox="0 0 980 64" preserveAspectRatio="none">
+      <path id="rail" class="flow-dash" d="M 40 32 L 940 32"/>
+      <g class="flow-node"><circle cx="40" cy="32" r="5"/></g>
+      <g class="flow-node"><circle cx="280" cy="32" r="5"/></g>
+      <g class="flow-node"><circle cx="520" cy="32" r="5"/></g>
+      <g class="flow-node"><circle cx="760" cy="32" r="5"/></g>
+      <g class="flow-node"><circle cx="940" cy="32" r="5"/></g>
+      <circle class="flow-pulse" r="3.5">
+        <animateMotion dur="4.5s" repeatCount="indefinite" path="M 40 32 L 940 32"/>
+      </circle>
+    </svg>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">01 / skills</span>
+      <span class="sec-title">What I actually work with</span>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h4>Data Engineering</h4>
+        <p>ETL & ELT pipeline design, data migration frameworks, multi source ingestion via APIs, webhooks and forms, staging and transformation logic, master data management.</p>
+      </div>
+      <div class="skill-group">
+        <h4>Databases & SQL</h4>
+        <p>MySQL, SQL Server, PL/SQL, stored procedures, query optimisation, indexing, schema design, normalisation, complex joins.</p>
+      </div>
+      <div class="skill-group">
+        <h4>Integration</h4>
+        <p>REST APIs, webhook design, Microsoft Business Central, Salesforce, Ozonetel CTI, multi system orchestration across ERP and CRM.</p>
+      </div>
+      <div class="skill-group">
+        <h4>Programming</h4>
+        <p>Python (core, OOP), PHP, shell scripting, cron based scheduling.</p>
+      </div>
+      <div class="skill-group">
+        <h4>AI & Data</h4>
+        <p>LLM integration with Gemini, RAG architecture, vector search with ChromaDB / FAISS, embeddings.</p>
+      </div>
+      <div class="skill-group">
+        <h4>Cloud & big data tooling</h4>
+        <p>AWS S3 in production. Actively applying ETL experience to Apache Airflow, PySpark, and AWS Glue / Redshift.</p>
+        <div class="pill-row">
+          <span class="pill active">AWS S3 — production</span>
+          <span class="pill growth">Airflow — active project</span>
+          <span class="pill growth">PySpark — active project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">02 / pipelines</span>
+      <span class="sec-title">Selected work</span>
+    </div>
+
+    <div class="pipeline-card">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">Business Central integration & master data management</div>
+          <div class="pc-stack">PHP · MySQL · Business Central · REST APIs · Webhooks · AWS S3</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="dnode source">Business Central</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">sync + dedupe</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">in house ERP / CRM</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">S3 (documents)</div>
+      </div>
+      <ul class="pc-points">
+        <li>Built the integration layer keeping vehicle, dealer, and document data in sync between Business Central and the in house platform via REST APIs and webhooks.</li>
+        <li>Maintained a master data layer shared across multiple dealers and companies, with deduplication and reconciliation logic to resolve conflicts.</li>
+        <li>Built a pipeline extracting document metadata from Business Central, regenerating files, and storing them in S3.</li>
+      </ul>
+    </div>
+
+    <div class="pipeline-card">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">Multi property hospitality data pipeline</div>
+          <div class="pc-stack">PHP · MySQL · Cron scheduling</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="dnode source">9+ resort/hotel DBs</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">daily migration</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">ERP/CRM + staff assignment</div>
+      </div>
+      <ul class="pc-points">
+        <li>Daily migration of guest preference, feedback, and complaint data from more than nine resort and hotel properties into a central platform.</li>
+        <li>Built the automation layer that assigns incoming guest requests to available staff, replacing manual assignment.</li>
+        <li>Scheduled as cron jobs, shell and PHP scripts committed and run on recurring server schedules.</li>
+      </ul>
+    </div>
+
+    <div class="pipeline-card">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">Ozonetel webhook & staging architecture</div>
+          <div class="pc-stack">PHP · MySQL · Webhooks · REST APIs</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="dnode source">Ozonetel CTI events</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">staging table</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">production DB + call tracking</div>
+      </div>
+      <ul class="pc-points">
+        <li>Built click to call integration with agent and campaign data synced both ways, a master data management problem between two systems.</li>
+        <li>Designed a webhook for screen pop and callback events, landing first in an intermediate staging table for validation.</li>
+        <li>Validated records move to production, where call attempts per lead and recording access are tracked.</li>
+      </ul>
+    </div>
+
+    <div class="pipeline-card">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">Multi source lead management pipeline</div>
+          <div class="pc-stack">PHP · Python · MySQL · REST APIs · Webhooks</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="dnode source">Facebook / YouTube / Web forms</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">clean + rules</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">ERP / CRM (required fields only)</div>
+      </div>
+      <ul class="pc-points">
+        <li>Ingests inbound leads from three different channels into a single staging database.</li>
+        <li>Applies conditional rules and cleaning before promoting only the required fields into the core system.</li>
+      </ul>
+    </div>
+
+    <div class="pipeline-card">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">Database backend for a live mobile application</div>
+          <div class="pc-stack">MySQL · Schema design · Multi source consolidation</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="dnode source">Vehicle telemetry</div>
+        <div class="darrow">→</div>
+        <div class="dnode source">Business Central</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">consolidated schema</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">mobile app</div>
+      </div>
+      <ul class="pc-points">
+        <li>Designed and maintain the backend for a live, consumer facing e vehicle tracking app.</li>
+        <li>Consolidated data from a telemetry platform, Business Central, and the in house ERP/CRM into one schema, exposing only what the mobile app needs.</li>
+      </ul>
+    </div>
+
+    <div class="pipeline-card">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">AI powered enterprise document Q&A (RAG)</div>
+          <div class="pc-stack">Python · Gemini LLM · ChromaDB / FAISS · LangChain · PL/SQL</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="dnode source">PDFs</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">chunk + embed</div>
+        <div class="darrow">→</div>
+        <div class="dnode stage">vector DB</div>
+        <div class="darrow">→</div>
+        <div class="dnode dest">grounded LLM response</div>
+      </div>
+      <ul class="pc-points">
+        <li>End to end RAG pipeline: PDF ingestion, chunking, embeddings, vector storage, semantic retrieval, grounded generation.</li>
+        <li>Hybrid retrieval combining vector search with PL/SQL queries over structured data.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">03 / experience</span>
+      <span class="sec-title">Where this happened</span>
+    </div>
+    <div class="exp-role">Sep 2023 — Present</div>
+    <div class="exp-title">Data Engineer / Software Engineer, Innovations Investment Management India Pvt Ltd</div>
+    <p style="color: var(--text-dim); max-width: 640px; margin-bottom: 18px;">Built and operate the data migration and integration layer connecting an in house ERP/CRM platform with Business Central, Salesforce, Ozonetel, and a live mobile application. Recognised as Employee of the Quarter for contributions to backend, data integration, and AI pipeline projects.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-title">Let's talk pipelines</div>
+    <p>Open to Data Engineer and Data Engineering Analyst roles. Happy to walk through the architecture behind any of the projects above.</p>
+    <div class="foot-links">
+      <a href="mailto:merlinjonejoseph@gmail.com">merlinjonejoseph@gmail.com</a>
+      <a href="tel:+917339224359">+91 7339224359</a>
+      <a href="www.linkedin.com/in/merlin-jone-joseph-07b1241b1">LinkedIn ↗</a>
+    </div>
+    <div class="copyright">Merlin Jone Joseph — Bengaluru, Karnataka, India</div>
+  </div>
+</footer>
+
+</body>
+</html>
